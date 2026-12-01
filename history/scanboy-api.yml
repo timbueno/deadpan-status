@@ -1,7 +1,7 @@
 url: https://api.deadpan.io/scanboy/v1/health
 status: up
 code: 200
-responseTime: 313
-lastUpdated: 2026-12-01T19:17:21.528Z
+responseTime: 169
+lastUpdated: 2026-12-01T20:17:21.399Z
 startTime: 2026-10-28T18:44:50.930Z
 generator: Upptime <https://github.com/upptime/upptime>
