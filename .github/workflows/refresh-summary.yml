@@ -38,7 +38,23 @@ jobs:
         with:
           ref: master
           token: ${{ steps.app_token.outputs.token || secrets.GH_PAT || github.token }}
+      # Upptime's readme command makes dozens of sequential GitHub API calls
+      # (paging each monitor's commit history) and does not retry socket
+      # hang-ups, truncated bodies, or most 5xx responses. It writes nothing
+      # until every request succeeds, so a single retry is safe.
       - name: Update summary in README
+        id: readme
+        continue-on-error: true
+        uses: upptime/uptime-monitor@v1.44.0
+        with:
+          command: "readme"
+        env:
+          GH_PAT: ${{ steps.app_token.outputs.token || secrets.GH_PAT || github.token }}
+      - name: Wait before retrying summary update
+        if: ${{ steps.readme.outcome == 'failure' }}
+        run: sleep 30
+      - name: Retry summary update after transient GitHub API failure
+        if: ${{ steps.readme.outcome == 'failure' }}
         uses: upptime/uptime-monitor@v1.44.0
         with:
           command: "readme"

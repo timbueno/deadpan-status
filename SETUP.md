@@ -100,6 +100,10 @@ sets each current status from the checked-out `history/<slug>.yml` and updates t
 README status column. This avoids relying on GitHub's commit-history API to have
 indexed a just-pushed recovery. The public site fetches `history/summary.json`;
 a site rebuild is unnecessary, though browser/CDN caching can delay display.
+Upptime's `readme` step pages through each monitor's commit history (dozens of
+GitHub API calls per run) without retrying network errors, so the workflow retries
+it once after 30 seconds. A transient API failure shows as a warning on the first
+attempt; the job fails only if the retry also fails.
 Failed or canceled uptime runs do not trigger a refresh. A successful check that
 finds a service down does trigger one: workflow success is not service health.
 
